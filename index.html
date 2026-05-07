@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mycelium Lab — Modern Efficiency for Family Business</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #161616;
+    --surface: #1a1a1a;
+    --border: #2a2a2a;
+    --accent: #c8f060;
+    --accent2: #60f0c8;
+    --text: #f0ede6;
+    --muted: #888;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-serif: 'Instrument Serif', serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── PAGES ── */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 0 40px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    cursor: pointer;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active { color: var(--accent); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: #0a0a0a !important;
+    padding: 10px 22px;
+    font-weight: 500 !important;
+    transition: opacity 0.2s !important;
+  }
+
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* Hamburger */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text);
+    transition: all 0.3s;
+  }
+
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 70px; left: 0; right: 0;
+    background: rgba(10,10,10,0.97);
+    backdrop-filter: blur(20px);
+    z-index: 99;
+    padding: 30px;
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .mobile-nav.open { display: flex; }
+
+  .mobile-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.2s;
+  }
+
+  .mobile-nav a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  #home {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 70px 60px 80px;
+    position: relative;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 40%, rgba(200,240,96,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 70%, rgba(96,240,200,0.05) 0%, transparent 60%);
+  }
+
+  .hero-headline {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 10vw, 11rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.35s forwards;
+  }
+
+  .hero-headline em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 1.8vw, 1.15rem);
+    color: var(--muted);
+    max-width: 540px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.65s forwards;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0a0a;
+    padding: 16px 36px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 16px 36px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: none;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    right: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 1s 1.2s forwards;
+  }
+
+  .hero-scroll span {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--muted), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+    background: var(--bg2);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 30s linear infinite;
+  }
+
+  .marquee-track span {
+    white-space: nowrap;
+    padding: 0 40px;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .marquee-track span.accent { color: var(--accent); }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 120px 60px; }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    margin-bottom: 20px;
+  }
+
+  .section-title em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  /* ── FEATURE SECTION (Home) ── */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    margin-top: 80px;
+  }
+
+  .feature-card {
+    background: var(--bg);
+    padding: 50px 44px;
+    transition: background 0.3s;
+  }
+
+  .feature-card:hover { background: var(--bg3); }
+
+  .feature-num {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 16px;
+    transition: color 0.3s;
+  }
+
+  .feature-card:hover .feature-num { color: var(--accent); }
+
+  .feature-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+  }
+
+  .feature-card p { color: var(--muted); font-size: 0.9rem; }
+
+  /* ── ABOUT PAGE ── */
+  .about-hero {
+    padding-top: 160px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-intro { color: var(--muted); font-size: 1rem; max-width: 480px; }
+
+  .about-philosophy {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 48px;
+    margin-top: 80px;
+  }
+
+  .about-philosophy h3 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 20px;
+  }
+
+  .about-philosophy p { color: var(--muted); margin-bottom: 16px; }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 80px;
+  }
+
+  .why-card {
+    background: var(--bg);
+    padding: 44px 36px;
+    border-top: 3px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .why-card:hover { border-color: var(--accent); background: var(--bg3); }
+
+  .why-icon {
+    font-size: 2rem;
+    margin-bottom: 20px;
+  }
+
+  .why-card h4 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+
+  .why-card p { color: var(--muted); font-size: 0.88rem; }
+
+  /* ── SERVICES PAGE ── */
+  .services-hero {
+    padding-top: 160px;
+  }
+
+  .process-steps {
+    margin-top: 80px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .process-step {
+    background: var(--bg);
+    padding: 50px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .process-step::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.4s;
+  }
+
+  .process-step:hover::before { width: 100%; }
+
+  .step-num {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    color: var(--accent);
+    opacity: 0.25;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .process-step h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+  }
+
+  .process-step p { color: var(--muted); font-size: 0.9rem; }
+
+  .benefits-grid {
+    margin-top: 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .benefit-item {
+    border: 1px solid var(--border);
+    padding: 36px;
+    display: flex;
+    gap: 20px;
+    transition: border-color 0.3s;
+  }
+
+  .benefit-item:hover { border-color: var(--accent2); }
+
+  .benefit-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+
+  .benefit-item h4 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+
+  .benefit-item p { color: var(--muted); font-size: 0.88rem; }
+
+  /* ── CONTACT PAGE ── */
+  .contact-wrap {
+    padding-top: 160px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info h2 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 6vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: 0.03em;
+    margin-bottom: 24px;
+  }
+
+  .contact-info h2 em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .contact-info p { color: var(--muted); margin-bottom: 40px; }
+
+  .contact-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .contact-row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contact-row-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    width: 80px;
+    flex-shrink: 0;
+  }
+
+  .contact-row-value { font-size: 0.9rem; }
+
+  /* Form */
+  .contact-form {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 48px;
+  }
+
+  .form-group {
+    margin-bottom: 24px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 14px 16px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+    -webkit-appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .form-group select option { background: var(--bg); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .form-submit {
+    width: 100%;
+    background: var(--accent);
+    color: #0a0a0a;
+    border: none;
+    padding: 18px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    margin-top: 8px;
+  }
+
+  .form-submit:hover { opacity: 0.85; }
+
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 40px;
+  }
+
+  .form-success.show { display: block; }
+
+  .form-success h3 {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .form-success p { color: var(--muted); }
+
+
+  /* ── QUESTIONNAIRE (Password Protected) ── */
+  .password-gate {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+  }
+
+  .password-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 60px 52px;
+    max-width: 460px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .password-card .lock-icon {
+    font-size: 2.5rem;
+    margin-bottom: 24px;
+  }
+
+  .password-card h2 {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+  }
+
+  .password-card p {
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin-bottom: 36px;
+  }
+
+  .password-card input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 14px 16px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    margin-bottom: 16px;
+    text-align: center;
+    letter-spacing: 0.2em;
+  }
+
+  .password-card input:focus { border-color: var(--accent); }
+
+  .pw-error {
+    color: #ff5555;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+    display: none;
+  }
+
+  .pw-error.show { display: block; }
+
+  .questionnaire-content { display: none; }
+
+  .questionnaire-content.unlocked { display: block; }
+
+  .questionnaire-content section {
+    padding: 80px 60px;
+  }
+
+  .q-group {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 40px;
+    margin-bottom: 20px;
+  }
+
+  .q-group h3 {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 24px;
+  }
+
+  .q-group .form-group { margin-bottom: 20px; }
+
+  /* ── QUESTIONNAIRE FULL (React-style ported to vanilla) ── */
+  .qf-shell {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .qf-hero {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    padding: 40px 48px 36px;
+    margin-bottom: 32px;
+  }
+
+  .qf-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #0a0a0a;
+    font-size: 0.65rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    margin-bottom: 16px;
+  }
+
+  .qf-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .qf-hero p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    max-width: 540px;
+  }
+
+  .qf-progress-wrap {
+    height: 4px;
+    background: var(--border);
+    margin-bottom: 6px;
+  }
+
+  .qf-progress-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.4s ease;
+  }
+
+  .qf-progress-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    text-transform: uppercase;
+    text-align: right;
+    margin-bottom: 28px;
+  }
+
+  .qf-tip {
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent2);
+    background: var(--bg2);
+    padding: 14px 18px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  .qf-nav-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .qf-tab {
+    padding: 7px 16px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .qf-tab:hover { border-color: var(--accent); color: var(--text); }
+  .qf-tab.qf-active { background: var(--accent); color: #0a0a0a; border-color: var(--accent); font-weight: 500; }
+
+  .qf-section-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 36px;
+    margin-bottom: 24px;
+  }
+
+  .qf-section-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .qf-section-subtitle {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 28px;
+    border-left: 3px solid var(--accent);
+    padding-left: 12px;
+    line-height: 1.6;
+  }
+
+  .qf-q { margin-bottom: 22px; }
+
+  .qf-q label {
+    display: block;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .qf-q input[type="text"],
+  .qf-q select,
+  .qf-q textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 16px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+    -webkit-appearance: none;
+  }
+
+  .qf-q input:focus,
+  .qf-q select:focus,
+  .qf-q textarea:focus { border-color: var(--accent); }
+
+  .qf-q select option { background: var(--bg); }
+
+  .qf-check-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 8px;
+  }
+
+  .qf-check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    color: var(--text);
+  }
+
+  .qf-check-item:hover { border-color: var(--accent); }
+  .qf-check-item input { accent-color: var(--accent); flex-shrink: 0; }
+
+  /* Vibe Sliders */
+  .qf-vibe-grid { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+
+  .qf-vibe-slider {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 18px 20px 14px;
+    transition: border-color 0.2s;
+  }
+
+  .qf-vibe-slider:hover { border-color: var(--accent); }
+
+  .qf-vibe-poles {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+
+  .qf-pole {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--border);
+    transition: color 0.2s;
+    max-width: 44%;
+    line-height: 1.3;
+  }
+
+  .qf-pole.qf-pole-left { text-align: left; }
+  .qf-pole.qf-pole-right { text-align: right; }
+  .qf-pole.qf-pole-active { color: var(--text); }
+
+  .qf-vibe-hints {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .qf-hint {
+    font-size: 0.68rem;
+    color: var(--muted);
+    max-width: 44%;
+    font-style: italic;
+    line-height: 1.3;
+  }
+
+  .qf-hint-right { text-align: right; }
+
+  .qf-track-wrap {
+    position: relative;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+
+  .qf-track-bg {
+    position: absolute;
+    left: 0; right: 0;
+    height: 3px;
+    background: var(--border);
+  }
+
+  .qf-track-fill {
+    position: absolute;
+    height: 3px;
+    background: var(--accent);
+    top: 0;
+  }
+
+  .qf-range {
+    position: relative;
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    height: 24px;
+    cursor: pointer;
+    border: none !important;
+    padding: 0 !important;
+    outline: none !important;
+  }
+
+  .qf-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 1px var(--accent);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+
+  .qf-range::-webkit-slider-thumb:hover { transform: scale(1.2); }
+  .qf-range::-moz-range-thumb {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    cursor: pointer;
+  }
+
+  .qf-vibe-desc {
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-style: italic;
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+    margin-top: 4px;
+  }
+
+  .qf-vibe-divider {
+    border: none;
+    border-top: 1px dashed var(--border);
+    margin: 28px 0 24px;
+  }
+
+  .qf-btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+
+  .qf-btn-back {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 12px 28px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    letter-spacing: 0.1em;
+  }
+
+  .qf-btn-back:hover { border-color: var(--text); color: var(--text); }
+
+  .qf-btn-next {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 28px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    letter-spacing: 0.1em;
+  }
+
+  .qf-btn-next:hover { border-color: var(--accent); background: var(--surface); }
+
+  .qf-btn-submit {
+    background: var(--accent);
+    color: #0a0a0a;
+    border: none;
+    padding: 14px 36px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: opacity 0.2s;
+  }
+
+  .qf-btn-submit:hover { opacity: 0.85; }
+  .qf-btn-submit:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .qf-error-box {
+    background: rgba(255,60,60,0.08);
+    border: 1px solid rgba(255,60,60,0.3);
+    padding: 12px 16px;
+    margin-top: 14px;
+    font-size: 0.82rem;
+    color: #ff7070;
+  }
+
+  .qf-success {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    padding: 60px 40px;
+    text-align: center;
+  }
+
+  .qf-success h2 {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .qf-success p { color: var(--muted); max-width: 440px; margin: 0 auto 28px; }
+
+  @media (max-width: 600px) {
+    .qf-hero { padding: 28px 20px; }
+    .qf-section-card { padding: 20px 16px; }
+    .qf-check-grid { grid-template-columns: 1fr 1fr; }
+    .qf-vibe-slider { padding: 14px 12px 10px; }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: center;
+    background: var(--bg2);
+  }
+
+  .footer-brand .logo { font-size: 1.5rem; display: block; margin-bottom: 8px; cursor: default; }
+  .footer-tagline { color: var(--muted); font-size: 0.8rem; }
+
+  .footer-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  .footer-copy {
+    grid-column: 1/-1;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+
+    section { padding: 80px 24px; }
+    .hero { padding: 0 24px 70px; }
+
+    .hero-scroll { display: none; }
+
+    .feature-grid { grid-template-columns: 1fr; }
+    .about-hero { grid-template-columns: 1fr; gap: 40px; padding-top: 120px; }
+    .why-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr; }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .contact-wrap { grid-template-columns: 1fr; gap: 48px; padding-top: 120px; }
+    .form-row { grid-template-columns: 1fr; }
+
+    footer {
+      grid-template-columns: 1fr;
+      padding: 40px 24px;
+      gap: 24px;
+    }
+
+    .footer-links { flex-wrap: wrap; gap: 16px; }
+
+    .about-philosophy { padding: 32px 24px; }
+    .contact-form { padding: 32px 24px; }
+    .password-card { padding: 40px 24px; }
+    .questionnaire-content section { padding: 60px 24px; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-headline { font-size: 3.5rem; }
+    .hero-actions { flex-direction: column; }
+    .btn-primary, .btn-outline { text-align: center; }
+  }
+
+  /* ── ACTIVE NAV HIGHLIGHT ── */
+  .nav-links a { position: relative; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="showPage('home')">MYCELIUM LAB</div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">About</a></li>
+    <li><a onclick="showPage('services')" id="nav-services">Services</a></li>
+    <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+    <li><a onclick="showPage('questionnaire')" id="nav-questionnaire">Questionnaires</a></li>
+    <li><a onclick="showPage('contact')" class="nav-cta">Book a Call</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMobileNav()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a onclick="showPage('home');closeMobile()">Home</a>
+  <a onclick="showPage('about');closeMobile()">About</a>
+  <a onclick="showPage('services');closeMobile()">Services</a>
+  <a onclick="showPage('contact');closeMobile()">Contact</a>
+  <a onclick="showPage('questionnaire');closeMobile()">Questionnaires</a>
+  <a onclick="showPage('contact');closeMobile()" style="color: var(--accent)">Book a Call →</a>
+</div>
+
+<!-- ═══════════════════════════════
+     HOME PAGE
+════════════════════════════════ -->
+<div id="home" class="page active">
+
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <h1 class="hero-headline">Your Legacy,<br><em>Powered</em><br>by Modern<br>Efficiency</h1>
+    <p class="hero-sub">Keeping the traditions that built your business — introducing the technology to grow it.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showPage('contact')">Book a Free Consultation</button>
+      <button class="btn-outline" onclick="showPage('services')">See How It Works</button>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>Invisible Integration</span>
+      <span class="accent">◆</span>
+      <span>Digital Efficiency</span>
+      <span class="accent">◆</span>
+      <span>Family Business Specialists</span>
+      <span class="accent">◆</span>
+      <span>Zero Learning Curve</span>
+      <span class="accent">◆</span>
+      <span>Reclaim Your Time</span>
+      <span class="accent">◆</span>
+      <span>Grow Without Losing Yourself</span>
+      <span class="accent">◆</span>
+      <span>Invisible Integration</span>
+      <span class="accent">◆</span>
+      <span>Digital Efficiency</span>
+      <span class="accent">◆</span>
+      <span>Family Business Specialists</span>
+      <span class="accent">◆</span>
+      <span>Zero Learning Curve</span>
+      <span class="accent">◆</span>
+      <span>Reclaim Your Time</span>
+      <span class="accent">◆</span>
+      <span>Grow Without Losing Yourself</span>
+      <span class="accent">◆</span>
+    </div>
+  </div>
+
+  <!-- FEATURE SECTION -->
+  <section>
+    <div class="section-label">The Mycelium Lab Approach</div>
+    <h2 class="section-title">The Best of<br><em>Both Worlds</em></h2>
+    <p style="color:var(--muted); max-width:540px; margin-top:20px;">You've spent decades building a name, a culture, and a way of doing things that works. We don't come in to change who you are — we come in to simplify what you do.</p>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-num">01</div>
+        <h3>Invisible Integration</h3>
+        <p>We take your clipboards, spreadsheets, and hand-written invoices and transform them into intuitive digital workflows that feel like second nature.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">02</div>
+        <h3>Zero Culture Shock</h3>
+        <p>Our approach mimics how you already work. No forced overhauls, no steep learning curves — just smoother versions of what you already know.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">03</div>
+        <h3>Profitability Driven</h3>
+        <p>Every tool we implement is chosen to directly improve your bottom line — eliminating operational leaks and turning bottlenecks into revenue.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">04</div>
+        <h3>Time Returned to You</h3>
+        <p>You started your business to build a legacy, not to be buried in admin. We automate the busy work so you can focus on what actually matters.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA STRIP -->
+  <div style="background:var(--accent); padding:60px; text-align:center;">
+    <p style="font-family:var(--font-display); font-size:clamp(1.8rem,4vw,3rem); color:#0a0a0a; letter-spacing:0.06em; margin-bottom:24px; line-height:1.1;">Finally, someone who understands<br>you don't want to change — you just want to <em style="font-family:var(--font-serif); font-style:italic;">run faster.</em></p>
+    <button class="btn-primary" style="background:#0a0a0a; color:var(--accent); padding:16px 48px;" onclick="showPage('contact')">Let's Get to Work</button>
+  </div>
+
+  <footer>
+    <div class="footer-brand">
+      <span class="logo">MYCELIUM LAB</span>
+      <p class="footer-tagline">Evolution, Not Revolution.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a onclick="showPage('home')">Home</a></li>
+      <li><a onclick="showPage('about')">About</a></li>
+      <li><a onclick="showPage('services')">Services</a></li>
+      <li><a onclick="showPage('contact')">Contact</a></li>
+    </ul>
+    <p class="footer-copy">© 2025 Mycelium Lab Consulting. All rights reserved. Worldwide.</p>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════
+     ABOUT PAGE
+════════════════════════════════ -->
+<div id="about" class="page">
+
+  <section class="about-hero">
+    <div>
+      <div class="section-label">Who We Are</div>
+      <h1 class="section-title">Modernizing<br>Tradition<br><em>Without Losing</em><br>the Magic.</h1>
+    </div>
+    <div style="padding-top:20px">
+      <p class="about-intro">At Mycelium Lab, we believe that years of family-operated success aren't a relic of the past — they are a competitive advantage. We specialize in partnering with small to medium-sized businesses that have spent years perfecting their craft, providing the digital tools needed to thrive in a modern economy without demanding a total cultural overhaul.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="about-philosophy">
+      <h3>Our Philosophy: Evolution, Not Revolution</h3>
+      <p>We know that your current physical habits — the way you track inventory, manage vendors, and communicate with customers — exist for a reason. <strong style="color:var(--text)">They work.</strong> That's why our approach isn't about forcing you to change how you think; it's about upgrading how you execute.</p>
+      <p>We introduce technology that mimics your existing workflows. By digitizing your manual processes, we create a seamless bridge between your established traditions and modern efficiency.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">⚡</div>
+        <h4>Targeted Efficiency</h4>
+        <p>We replace paper trails and manual bottlenecks with streamlined, automated systems that work for you — not against you.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📈</div>
+        <h4>Driven by Profitability</h4>
+        <p>Every tool we implement is designed with one goal in mind: increasing your bottom line through smarter operations.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🕐</div>
+        <h4>Reclaiming Your Time</h4>
+        <p>You started your business to build a legacy, not to be buried in back-office administration. We give you your hours back.</p>
+      </div>
+    </div>
+  </section>
+
+  <div style="background:var(--bg2); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:80px 60px; text-align:center;">
+    <p style="font-family:var(--font-serif); font-style:italic; font-size:clamp(1.4rem,3vw,2.2rem); color:var(--text); max-width:700px; margin:0 auto 32px; line-height:1.4;">"We are more than just consultants; we are your growth partners — bringing fresh, optimistic energy to every project."</p>
+    <button class="btn-primary" onclick="showPage('contact')">Partner With Us</button>
+  </div>
+
+  <footer>
+    <div class="footer-brand">
+      <span class="logo">MYCELIUM LAB</span>
+      <p class="footer-tagline">Evolution, Not Revolution.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a onclick="showPage('home')">Home</a></li>
+      <li><a onclick="showPage('about')">About</a></li>
+      <li><a onclick="showPage('services')">Services</a></li>
+      <li><a onclick="showPage('contact')">Contact</a></li>
+    </ul>
+    <p class="footer-copy">© 2025 Mycelium Lab Consulting. All rights reserved. Worldwide.</p>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════
+     SERVICES PAGE
+════════════════════════════════ -->
+<div id="services" class="page">
+
+  <section class="services-hero">
+    <div class="section-label">How We Work</div>
+    <h1 class="section-title">Our Process<br>Is <em>Hands-On</em><br>& Tailored</h1>
+    <p style="color:var(--muted); max-width:540px; margin-top:20px;">We don't believe in one-size-fits-all software. Every business is different — we learn yours from the ground up before we ever make a recommendation.</p>
+
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <h3>Observe & Listen</h3>
+        <p>We learn your current "analog" habits from the ground up — the way you really work, not how a manual says you should.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <h3>Design & Mimic</h3>
+        <p>We implement digital tools that mirror your current processes exactly. The result? Zero learning curve and immediate adoption.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <h3>Optimize & Support</h3>
+        <p>We stay engaged to ensure the new systems are driving real efficiency and profitability — from day one and beyond.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="section-label">Why Make the Shift Now?</div>
+    <h2 class="section-title">Built for Your<br><em>Next Chapter</em></h2>
+
+    <div class="benefits-grid">
+      <div class="benefit-item">
+        <div class="benefit-dot"></div>
+        <div>
+          <h4>Maximize Profitability</h4>
+          <p>Stop leaving money on the table. We identify and eliminate the operational leaks that cut into your margins — turning inefficiency into revenue.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-dot"></div>
+        <div>
+          <h4>Reclaim Your Weekends</h4>
+          <p>Technology should serve you, not the other way around. Our goal is to automate the "busy work" so you get back to what matters most.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-dot"></div>
+        <div>
+          <h4>Scale Without Stress</h4>
+          <p>Whether preparing for a busy season or handing the reins to the next generation, we build infrastructure that makes growth sustainable.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-dot"></div>
+        <div>
+          <h4>Marketing That Works</h4>
+          <p>From websites to advertising, we build the materials that tell your story to the right audience and turn browsers into loyal customers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div style="padding:0 60px 80px">
+    <div style="background:var(--bg2); border:1px solid var(--border); padding:60px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:32px;">
+      <div>
+        <p style="font-family:var(--font-display); font-size:clamp(1.6rem,3vw,2.5rem); letter-spacing:0.04em; line-height:1.1;">Ready to See What's Possible?</p>
+        <p style="color:var(--muted); margin-top:8px;">Let's schedule a no-pressure conversation.</p>
+      </div>
+      <button class="btn-primary" onclick="showPage('contact')">Book a Free Sit-Down →</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">
+      <span class="logo">MYCELIUM LAB</span>
+      <p class="footer-tagline">Evolution, Not Revolution.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a onclick="showPage('home')">Home</a></li>
+      <li><a onclick="showPage('about')">About</a></li>
+      <li><a onclick="showPage('services')">Services</a></li>
+      <li><a onclick="showPage('contact')">Contact</a></li>
+    </ul>
+    <p class="footer-copy">© 2025 Mycelium Lab Consulting. All rights reserved. Worldwide.</p>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════
+     CONTACT PAGE
+════════════════════════════════ -->
+<div id="contact" class="page">
+
+  <section class="contact-wrap">
+    <div class="contact-info">
+      <div class="section-label">Get in Touch</div>
+      <h2>Let's Schedule<br>a <em>Sit Down</em></h2>
+      <p>No pressure, no pitch decks. Just a genuine conversation about where your business is today and where you want it to go.</p>
+
+      <div class="contact-detail">
+        <div class="contact-row">
+          <span class="contact-row-label">Location</span>
+          <span class="contact-row-value">Worldwide — Remote & On-Site Available</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-row-label">Response</span>
+          <span class="contact-row-value">Within 24 hours, guaranteed</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-row-label">First Call</span>
+          <span class="contact-row-value">Always free, always no-obligation</span>
+        </div>
+      </div>
+
+      <!-- Calendly inline widget begin -->
+      <div class="calendly-inline-widget" data-url="https://calendly.com/grahamdeever/30min?background_color=1a1a1a&text_color=ffffff&primary_color=c8f060" style="min-width:320px;height:700px;border:1px solid var(--border);margin-top:40px;"></div>
+      <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+      <!-- Calendly inline widget end -->
+    </div>
+
+    <div>
+      <div class="contact-form" id="contactFormWrap">
+        <div class="form-success" id="formSuccess">
+          <h3>Message Sent!</h3>
+          <p>We'll be in touch within 24 hours. Looking forward to it.</p>
+        </div>
+
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="section-label" style="margin-bottom:24px;">Send a Message</div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="John" required>
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Smith" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="john@yourbusiness.com" required>
+          </div>
+
+          <div class="form-group">
+            <label>Business Name</label>
+            <input type="text" placeholder="Smith's Hardware" required>
+          </div>
+
+          <div class="form-group">
+            <label>Industry / Type of Business</label>
+            <select required>
+              <option value="" disabled selected>Select one…</option>
+              <option>Retail</option>
+              <option>Food & Beverage</option>
+              <option>Construction / Trades</option>
+              <option>Professional Services</option>
+              <option>Manufacturing</option>
+              <option>Agriculture</option>
+              <option>Healthcare</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>What's your biggest operational challenge?</label>
+            <textarea rows="4" placeholder="Tell us what's slowing you down…"></textarea>
+          </div>
+
+          <button type="submit" class="form-submit">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand">
+      <span class="logo">MYCELIUM LAB</span>
+      <p class="footer-tagline">Evolution, Not Revolution.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a onclick="showPage('home')">Home</a></li>
+      <li><a onclick="showPage('about')">About</a></li>
+      <li><a onclick="showPage('services')">Services</a></li>
+      <li><a onclick="showPage('contact')">Contact</a></li>
+    </ul>
+    <p class="footer-copy">© 2025 Mycelium Lab Consulting. All rights reserved. Worldwide.</p>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════
+     QUESTIONNAIRE PAGE
+════════════════════════════════ -->
+<div id="questionnaire" class="page">
+
+  <!-- Password Gate -->
+  <div class="password-gate" id="passwordGate">
+    <div class="password-card">
+      <div class="lock-icon">🔒</div>
+      <h2>Client Access</h2>
+      <p>This area is for Mycelium Lab clients only. Enter your password below to access your questionnaire.</p>
+      <input type="password" id="pwInput" placeholder="••••••••" onkeydown="if(event.key==='Enter') checkPassword()">
+      <div class="pw-error" id="pwError">Incorrect password. Please try again.</div>
+      <button class="btn-primary" style="width:100%" onclick="checkPassword()">Unlock →</button>
+    </div>
+  </div>
+
+  <!-- Protected Content -->
+  <div class="questionnaire-content" id="questionnaireContent">
+    <div style="padding-top:70px">
+      <div class="qf-shell" id="qfShell">
+
+        <div class="qf-hero">
+          <div class="qf-badge">Client Intake</div>
+          <h1>Website Project<br>Questionnaire</h1>
+          <p>Help us understand your business so we can build a site that truly represents you. Takes about 10–15 minutes.</p>
+        </div>
+
+        <div id="qfSuccessBox" class="qf-success" style="display:none">
+          <div style="font-size:3rem;margin-bottom:16px">✓</div>
+          <h2>Submitted!</h2>
+          <p>Your answers have been sent. We'll review everything and be in touch shortly to discuss next steps.</p>
+          <button class="qf-btn-back" onclick="resetQuestionnaire()">Start Over</button>
+        </div>
+
+        <div id="qfFormArea">
+          <div class="qf-progress-wrap"><div class="qf-progress-fill" id="qfProgressFill" style="width:0%"></div></div>
+          <div class="qf-progress-label" id="qfProgressLabel">0% complete</div>
+
+          <div class="qf-tip">
+            <strong style="color:var(--text)">💡 Tip:</strong> Don't overthink it — honest, simple answers give us the most to work with. You can always update us later if something changes.
+          </div>
+
+          <div class="qf-nav-tabs" id="qfNavTabs"></div>
+
+          <div id="qfSectionArea"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-brand">
+        <span class="logo">MYCELIUM LAB</span>
+        <p class="footer-tagline">Evolution, Not Revolution.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('about')">About</a></li>
+        <li><a onclick="showPage('services')">Services</a></li>
+        <li><a onclick="showPage('contact')">Contact</a></li>
+      </ul>
+      <p class="footer-copy">© 2025 Mycelium Lab Consulting. All rights reserved. Worldwide.</p>
+    </footer>
+  </div>
+</div>
+
+<script>
+  // ── PAGE NAVIGATION ──
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const navEl = document.getElementById('nav-' + id);
+    if (navEl) navEl.classList.add('active');
+  }
+
+  // ── HAMBURGER ──
+  function toggleMobileNav() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+  function closeMobile() {
+    document.getElementById('mobileNav').classList.remove('open');
+  }
+
+  // ── CONTACT FORM ──
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('formSuccess').classList.add('show');
+  }
+
+  // ── PASSWORD GATE ──
+  const SITE_PASSWORD = 'website';
+
+  function checkPassword() {
+    const val = document.getElementById('pwInput').value;
+    if (val === SITE_PASSWORD) {
+      document.getElementById('passwordGate').style.display = 'none';
+      document.getElementById('questionnaireContent').classList.add('unlocked');
+      initQuestionnaire();
+    } else {
+      document.getElementById('pwError').classList.add('show');
+      document.getElementById('pwInput').value = '';
+      setTimeout(() => document.getElementById('pwError').classList.remove('show'), 3000);
+    }
+  }
+
+  // ══════════════════════════════════════════
+  // FULL QUESTIONNAIRE ENGINE
+  // ══════════════════════════════════════════
+
+  const FORMSPREE_URL = "https://formspree.io/f/xlgzrazg";
+
+  const VIBE_SLIDERS = [
+    { id:"vibe_minimal_maximal", left:"Sparse & Minimal", right:"Rich & Maximal", leftHint:"Lots of white space, very little on screen", rightHint:"Dense, layered, every surface has texture", leftAdj:"sparse and minimal", rightAdj:"rich and maximalist" },
+    { id:"vibe_clean_brutalist", left:"Polished & Refined", right:"Raw & Brutalist", leftHint:"Smooth, finished, nothing out of place", rightHint:"Intentionally rough, bold, breaks the rules", leftAdj:"polished and refined", rightAdj:"brutalist and raw" },
+    { id:"vibe_calm_kinetic", left:"Calm & Still", right:"Kinetic & Energetic", leftHint:"Quiet, unhurried, meditative", rightHint:"Motion-heavy, dynamic, high energy", leftAdj:"calm and still", rightAdj:"kinetic and high-energy" },
+    { id:"vibe_digital_tactile", left:"Sleek & Digital", right:"Tactile & Physical", leftHint:"Flat, screen-native, tech-forward", rightHint:"Feels like paper, wood, fabric — has texture", leftAdj:"sleek and digital", rightAdj:"tactile and material" },
+    { id:"vibe_playful_sovereign", left:"Playful & Whimsical", right:"Authoritative & Sovereign", leftHint:"Fun, light-hearted, unexpected", rightHint:"Commands respect, serious, unmistakably in charge", leftAdj:"playful and whimsical", rightAdj:"authoritative and sovereign" },
+    { id:"vibe_warm_industrial", left:"Warm & Organic", right:"Cool & Industrial", leftHint:"Natural tones, earthy, human, inviting", rightHint:"Steel, concrete, cold palette, structured", leftAdj:"warm and organic", rightAdj:"cool and industrial" },
+    { id:"vibe_ethereal_grounded", left:"Ethereal & Dreamy", right:"Grounded & Concrete", leftHint:"Soft, floating, translucent, atmospheric", rightHint:"Solid, heavy, rooted, tangible", leftAdj:"ethereal and dreamy", rightAdj:"grounded and concrete" },
+    { id:"vibe_nostalgic_modern", left:"Nostalgic & Classic", right:"Modern & Forward-looking", leftHint:"Timeless, heritage, evokes the past", rightHint:"Cutting-edge, contemporary, future-facing", leftAdj:"nostalgic and classic", rightAdj:"modern and forward-looking" },
+    { id:"vibe_approachable_chic", left:"Approachable & Friendly", right:"Chic & Exclusive", leftHint:"Anyone feels welcome, warm, accessible", rightHint:"Elevated, curated, high-end, selective", leftAdj:"approachable and friendly", rightAdj:"chic and exclusive" },
+    { id:"vibe_simple_technical", left:"Simple & Intuitive", right:"Expert & Technical", leftHint:"Non-experts feel at home immediately", rightHint:"Signals deep expertise, rewards knowledge", leftAdj:"simple and intuitive", rightAdj:"expert and technically sophisticated" },
+    { id:"vibe_loud_quiet", left:"Bold & Loud", right:"Subtle & Quiet", leftHint:"High contrast, big type, makes a statement", rightHint:"Understated, lets the content breathe", leftAdj:"bold and loud", rightAdj:"subtle and quiet" },
+    { id:"vibe_structured_freeform", left:"Structured & Ordered", right:"Freeform & Expressive", leftHint:"Grid-based, predictable, everything aligned", rightHint:"Asymmetric, unexpected layouts, artistic freedom", leftAdj:"structured and grid-based", rightAdj:"freeform and expressive" },
+  ];
+
+  const QF_SECTIONS = [
+    {
+      id:"business", title:"1. Your Business", icon:"🏢",
+      questions:[
+        { id:"biz_name", label:"Business name", type:"text", placeholder:"e.g. Sunrise Bakery" },
+        { id:"biz_tagline", label:"Tagline or slogan (if you have one)", type:"text", placeholder:"e.g. Fresh baked, every day" },
+        { id:"biz_description", label:"In 2–3 sentences, what does your business do?", type:"textarea", placeholder:"Describe what you sell or the service you provide, and who your customers are." },
+        { id:"biz_location", label:"Where do you operate? (city, region, or online-only)", type:"text", placeholder:"e.g. Cape May, NJ — or nationwide online" },
+        { id:"biz_years", label:"How long have you been in business?", type:"text", placeholder:"e.g. 3 years" },
+      ]
+    },
+    {
+      id:"audience", title:"2. Your Customers", icon:"👥",
+      questions:[
+        { id:"aud_who", label:"Who is your ideal customer? Describe them.", type:"textarea", placeholder:"e.g. Homeowners aged 35–55 in suburban areas who want professional landscaping." },
+        { id:"aud_pain", label:"What problem does your business solve for them?", type:"textarea", placeholder:"e.g. They're overwhelmed and want a reliable, trusted service they don't have to think about." },
+        { id:"aud_action", label:"What is the #1 action you want a visitor to take on your site?", type:"select", options:["Call us","Fill out a contact form","Book an appointment online","Buy a product","Get a quote","Sign up / subscribe","Other"] },
+        { id:"aud_action_other", label:"If 'Other', please describe:", type:"text", placeholder:"What action should visitors take?", dependsOn:{ id:"aud_action", value:"Other" } },
+      ]
+    },
+    {
+      id:"pages", title:"3. Pages & Content", icon:"📄",
+      questions:[
+        { id:"pages_list", label:"Which pages do you need? (select all that apply)", type:"multicheck", options:["Home","About Us","Services","Products / Shop","Portfolio / Gallery","Pricing","Blog / News","FAQ","Testimonials","Contact","Book an Appointment","Other"] },
+        { id:"pages_other", label:"Any other pages you need?", type:"text", placeholder:"List any additional pages here" },
+        { id:"content_ready", label:"Do you have your written content ready (text, photos, logo)?", type:"select", options:["Yes — I have everything ready","Partially — some things are ready","No — I need help with content"] },
+        { id:"content_notes", label:"Content notes (anything we should know about what you have or need)", type:"textarea", placeholder:"e.g. I have a logo and photos. I need help writing the About page." },
+      ]
+    },
+    {
+      id:"vibe", title:"4. Look & Feel", icon:"🎨", isVibe:true,
+      questions:[
+        { id:"vibe_theme", label:"Do you prefer a light or dark website?", type:"select", options:["Light (white/cream backgrounds)","Dark (dark backgrounds, light text)","I'm open to suggestions"] },
+        { id:"vibe_colors", label:"Do you have brand colors? If so, list them (hex codes or descriptions).", type:"text", placeholder:"e.g. Navy blue #1A2E5A and gold #D4AF37 — or 'I don't have brand colors yet'" },
+        { id:"vibe_inspiration", label:"List 1–3 websites you like the look of. Include the URL and what you like about each.", type:"textarea", placeholder:"e.g. apple.com — clean, minimal, lots of white space." },
+        { id:"vibe_avoid", label:"Is there anything you definitely DON'T want? (styles, colors, features to avoid)", type:"textarea", placeholder:"e.g. No dark backgrounds, no animations, avoid a cluttered look." },
+      ]
+    },
+    {
+      id:"features", title:"5. Features", icon:"⚙️",
+      questions:[
+        { id:"feat_list", label:"Which features do you need? (select all that apply)", type:"multicheck", options:["Contact form","Online booking / scheduling","E-commerce / online store","Photo gallery","Video embed","Google Maps / location","Social media links / feed","Email newsletter signup","Live chat widget","Customer testimonials / reviews","Blog","Search","Password-protected pages","None of the above"] },
+        { id:"feat_mobile", label:"How important is mobile-friendliness to your business?", type:"select", options:["Critical — most of my customers use phones","Very important","Somewhat important","Not a priority"] },
+        { id:"feat_other", label:"Any other features or functionality you need?", type:"textarea", placeholder:"Describe any special requirements not listed above." },
+      ]
+    },
+    {
+      id:"competitors", title:"6. Competitors", icon:"🏆",
+      questions:[
+        { id:"comp_names", label:"Name 1–3 direct competitors (businesses similar to yours).", type:"textarea", placeholder:"e.g. Joe's Plumbing (joesplumbing.com), City Drain Co." },
+        { id:"comp_difference", label:"What makes your business different or better than competitors?", type:"textarea", placeholder:"e.g. We're the only 24/7 service in the area. We use eco-friendly products." },
+        { id:"comp_memorable", label:"What is the ONE thing you want visitors to remember about your business after leaving your site?", type:"textarea", placeholder:"e.g. That we're the most trusted electrician in Dallas with a same-day guarantee." },
+      ]
+    },
+    {
+      id:"practical", title:"7. Practical", icon:"🔧",
+      questions:[
+        { id:"prac_domain", label:"Do you already have a domain name (e.g. yourbusiness.com)?", type:"select", options:["Yes — I own a domain already","No — I need to get one","Not sure"] },
+        { id:"prac_domain_name", label:"If yes, what is it?", type:"text", placeholder:"e.g. mysunrisebakery.com" },
+        { id:"prac_existing", label:"Do you have an existing website?", type:"select", options:["Yes — I want to redesign it","Yes — I want something completely new","No — this is my first website"] },
+        { id:"prac_existing_url", label:"If yes, what is the URL?", type:"text", placeholder:"e.g. www.myoldbusiness.com" },
+        { id:"prac_timeline", label:"When do you need the website completed?", type:"select", options:["As soon as possible","Within 2 weeks","Within a month","1–3 months","No hard deadline"] },
+        { id:"prac_budget", label:"What is your approximate budget for this project?", type:"select", options:["Under $500","$500 – $1,000","$1,000 – $2,500","$2,500 – $5,000","$5,000+","I'd like a quote first"] },
+        { id:"prac_other", label:"Anything else you'd like us to know before we get started?", type:"textarea", placeholder:"Any special requests, concerns, or background information." },
+      ]
+    },
+  ];
+
+  let qfAnswers = {};
+  let qfActiveSection = 0;
+  let qfSubmitting = false;
+
+  function sliderToDesc(slider, v) {
+    v = parseInt(v, 10);
+    const { leftAdj, rightAdj, left, right } = slider;
+    if (v <= 10) return `Strongly ${leftAdj} (${left} — ${v}/100)`;
+    if (v <= 30) return `Leaning ${leftAdj} (${v}/100)`;
+    if (v <= 45) return `Slightly ${leftAdj}, with some ${rightAdj} qualities (${v}/100)`;
+    if (v >= 46 && v <= 54) return `Balanced between ${leftAdj} and ${rightAdj} (${v}/100)`;
+    if (v <= 70) return `Slightly ${rightAdj}, with some ${leftAdj} qualities (${v}/100)`;
+    if (v <= 90) return `Leaning ${rightAdj} (${v}/100)`;
+    return `Strongly ${rightAdj} (${right} — ${v}/100)`;
+  }
+
+  function getProgress() {
+    let answered = 0, total = 0;
+    QF_SECTIONS.forEach(sec => {
+      sec.questions.forEach(q => {
+        if (q.dependsOn) return;
+        total++;
+        const v = qfAnswers[q.id];
+        if (v && (Array.isArray(v) ? v.length > 0 : String(v).trim() !== '')) answered++;
+      });
+    });
+    total += VIBE_SLIDERS.length;
+    answered += VIBE_SLIDERS.length; // sliders always count (have default)
+    return Math.round((answered / total) * 100);
+  }
+
+  function renderTabs() {
+    const wrap = document.getElementById('qfNavTabs');
+    wrap.innerHTML = QF_SECTIONS.map((s, i) =>
+      `<button class="qf-tab${i === qfActiveSection ? ' qf-active' : ''}" onclick="qfGoTo(${i})">${s.icon} ${s.title.replace(/^\d+\.\s/,'')}</button>`
+    ).join('');
+  }
+
+  function renderSection() {
+    const sec = QF_SECTIONS[qfActiveSection];
+    const area = document.getElementById('qfSectionArea');
+    let html = `<div class="qf-section-card">
+      <div class="qf-section-title"><span>${sec.icon}</span>${sec.title}</div>`;
+
+    if (sec.isVibe) {
+      html += `<p class="qf-section-subtitle">Drag each slider toward the quality that best fits your brand. Extremes are fine — the centre means "somewhere in between."</p>`;
+      html += `<div class="qf-vibe-grid">`;
+      VIBE_SLIDERS.forEach(slider => {
+        const v = qfAnswers[slider.id] !== undefined ? qfAnswers[slider.id] : 50;
+        const vInt = parseInt(v,10);
+        const fillLeft = Math.min(vInt,50);
+        const fillW = Math.abs(vInt-50);
+        html += `<div class="qf-vibe-slider">
+          <div class="qf-vibe-poles">
+            <span class="qf-pole qf-pole-left${vInt<45?' qf-pole-active':''}">${slider.left}</span>
+            <span class="qf-pole qf-pole-right${vInt>55?' qf-pole-active':''}">${slider.right}</span>
+          </div>
+          <div class="qf-vibe-hints">
+            <span class="qf-hint">${slider.leftHint}</span>
+            <span class="qf-hint qf-hint-right">${slider.rightHint}</span>
+          </div>
+          <div class="qf-track-wrap">
+            <div class="qf-track-bg">
+              <div class="qf-track-fill" id="fill_${slider.id}" style="left:${fillLeft}%;width:${fillW}%"></div>
+            </div>
+            <input type="range" min="0" max="100" value="${v}" class="qf-range"
+              oninput="updateSlider('${slider.id}', this.value)"
+              onchange="updateSlider('${slider.id}', this.value)">
+          </div>
+          <div class="qf-vibe-desc" id="desc_${slider.id}">${sliderToDesc(slider, v)}</div>
+        </div>`;
+      });
+      html += `</div><hr class="qf-vibe-divider"><p style="font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;">A few more questions about your look &amp; feel:</p>`;
+    } else {
+      html += ``;
+    }
+
+    sec.questions.forEach(q => {
+      if (q.dependsOn && qfAnswers[q.dependsOn.id] !== q.dependsOn.value) return;
+      const val = qfAnswers[q.id] || '';
+      html += `<div class="qf-q"><label>${q.label}</label>`;
+
+      if (q.type === 'text') {
+        html += `<input type="text" placeholder="${q.placeholder||''}" value="${val.replace(/"/g,'&quot;')}" oninput="qfSet('${q.id}',this.value)">`;
+      } else if (q.type === 'textarea') {
+        html += `<textarea rows="4" placeholder="${q.placeholder||''}" oninput="qfSet('${q.id}',this.value)">${val}</textarea>`;
+      } else if (q.type === 'select') {
+        html += `<select onchange="qfSet('${q.id}',this.value); renderSection()"><option value="">— Select an option —</option>`;
+        q.options.forEach(o => { html += `<option value="${o}"${val===o?' selected':''}>${o}</option>`; });
+        html += `</select>`;
+      } else if (q.type === 'multicheck') {
+        const sel = Array.isArray(val) ? val : [];
+        html += `<div class="qf-check-grid">`;
+        q.options.forEach(o => {
+          html += `<label class="qf-check-item"><input type="checkbox" ${sel.includes(o)?'checked':''} onchange="qfToggle('${q.id}','${o}',this.checked)"><span>${o}</span></label>`;
+        });
+        html += `</div>`;
+      }
+      html += `</div>`;
+    });
+
+    // Navigation buttons
+    html += `<div class="qf-btn-row">`;
+    if (qfActiveSection > 0) html += `<button class="qf-btn-back" onclick="qfGoTo(${qfActiveSection-1})">← Back</button>`;
+    if (qfActiveSection < QF_SECTIONS.length - 1) {
+      html += `<button class="qf-btn-next" onclick="qfGoTo(${qfActiveSection+1})">Next →</button>`;
+    } else {
+      html += `<button class="qf-btn-submit" id="qfSubmitBtn" onclick="submitQuestionnaire()" ${qfSubmitting?'disabled':''}>
+        ${qfSubmitting ? 'Submitting…' : 'Submit Questionnaire ✓'}
+      </button>`;
+    }
+    html += `</div>`;
+    if (qfActiveSection === QF_SECTIONS.length-1) {
+      html += `<div id="qfErrorBox" class="qf-error-box" style="display:none"></div>`;
+    }
+
+    html += `</div>`;
+    area.innerHTML = html;
+    updateProgress();
+  }
+
+  function updateSlider(id, value) {
+    qfAnswers[id] = value;
+    const v = parseInt(value,10);
+    const fillEl = document.getElementById('fill_'+id);
+    const descEl = document.getElementById('desc_'+id);
+    if (fillEl) { fillEl.style.left = Math.min(v,50)+'%'; fillEl.style.width = Math.abs(v-50)+'%'; }
+    const slider = VIBE_SLIDERS.find(s=>s.id===id);
+    if (descEl && slider) descEl.textContent = sliderToDesc(slider, v);
+    // Update pole colors
+    const wrap = fillEl ? fillEl.closest('.qf-vibe-slider') : null;
+    if (wrap) {
+      wrap.querySelectorAll('.qf-pole-left').forEach(el => el.classList.toggle('qf-pole-active', v<45));
+      wrap.querySelectorAll('.qf-pole-right').forEach(el => el.classList.toggle('qf-pole-active', v>55));
+    }
+    updateProgress();
+  }
+
+  function qfSet(id, val) { qfAnswers[id] = val; updateProgress(); }
+
+  function qfToggle(id, val, checked) {
+    if (!Array.isArray(qfAnswers[id])) qfAnswers[id] = [];
+    if (checked) { qfAnswers[id].push(val); }
+    else { qfAnswers[id] = qfAnswers[id].filter(x=>x!==val); }
+    updateProgress();
+  }
+
+  function qfGoTo(i) {
+    qfActiveSection = i;
+    renderTabs();
+    renderSection();
+    window.scrollTo(0, 0);
+  }
+
+  function updateProgress() {
+    const p = getProgress();
+    const fill = document.getElementById('qfProgressFill');
+    const label = document.getElementById('qfProgressLabel');
+    if (fill) fill.style.width = p + '%';
+    if (label) label.textContent = p + '% complete';
+  }
+
+  async function submitQuestionnaire() {
+    if (qfSubmitting) return;
+    qfSubmitting = true;
+    const btn = document.getElementById('qfSubmitBtn');
+    if (btn) { btn.disabled = true; btn.textContent = 'Submitting…'; }
+
+    const payload = {};
+    QF_SECTIONS.forEach(sec => {
+      sec.questions.forEach(q => {
+        const v = qfAnswers[q.id];
+        if (!v || (Array.isArray(v) && v.length===0)) return;
+        payload[q.label] = Array.isArray(v) ? v.join(', ') : v;
+      });
+    });
+
+    const vibeLines = VIBE_SLIDERS.map(slider => {
+      const val = qfAnswers[slider.id] !== undefined ? qfAnswers[slider.id] : 50;
+      return `  • ${slider.left} ↔ ${slider.right}: ${sliderToDesc(slider, val)}`;
+    }).join('\n');
+    payload['Design Vibe Profile'] = '\n' + vibeLines;
+
+    try {
+      const res = await fetch(FORMSPREE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (res.ok) {
+        document.getElementById('qfFormArea').style.display = 'none';
+        document.getElementById('qfSuccessBox').style.display = 'block';
+      } else {
+        const errBox = document.getElementById('qfErrorBox');
+        if (errBox) { errBox.style.display='block'; errBox.textContent = '⚠️ ' + (data?.errors?.[0]?.message || 'Something went wrong. Please try again.'); }
+        qfSubmitting = false;
+        if (btn) { btn.disabled=false; btn.textContent='Submit Questionnaire ✓'; }
+      }
+    } catch(err) {
+      const errBox = document.getElementById('qfErrorBox');
+      if (errBox) { errBox.style.display='block'; errBox.textContent = '⚠️ Network error — please check your connection and try again.'; }
+      qfSubmitting = false;
+      if (btn) { btn.disabled=false; btn.textContent='Submit Questionnaire ✓'; }
+    }
+  }
+
+  function resetQuestionnaire() {
+    qfAnswers = {};
+    qfActiveSection = 0;
+    qfSubmitting = false;
+    document.getElementById('qfSuccessBox').style.display = 'none';
+    document.getElementById('qfFormArea').style.display = 'block';
+    renderTabs();
+    renderSection();
+  }
+
+  function initQuestionnaire() {
+    renderTabs();
+    renderSection();
+  }
+</script>
+</body>
+</html>
